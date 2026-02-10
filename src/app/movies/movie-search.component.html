@@ -1,0 +1,41 @@
+<div style="max-width: 900px; margin: 24px auto; padding: 0 12px;">
+  <h2>Movie Search</h2>
+
+  <div style="display:flex; gap:8px; margin-bottom: 12px;">
+    <input
+      style="flex:1; padding:10px;"
+      [(ngModel)]="q"
+      placeholder="Search by title..."
+      (keyup.enter)="onSearch()"
+    />
+    <button style="padding:10px 14px;" (click)="onSearch()">Search</button>
+  </div>
+
+  <div *ngIf="loading">Loading…</div>
+  <div *ngIf="error" style="color:#b00020;">{{ error }}</div>
+
+  <div
+    *ngIf="!loading && items.length"
+    style="display:grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap:12px;"
+  >
+    <button
+      *ngFor="let m of items"
+      (click)="open(m)"
+      style="text-align:left; border:1px solid #ddd; background:#fff; padding:10px; cursor:pointer;"
+    >
+      <img
+        [src]="m.posterUrl"
+        alt="Poster"
+        style="width:100%; height:220px; object-fit:cover; display:block; margin-bottom:8px;"
+      />
+      <div style="font-weight:600;">{{ m.title }}</div>
+      <div style="opacity:0.7;">{{ m.year }}</div>
+    </button>
+  </div>
+
+  <div *ngIf="!loading && total > size" style="margin-top:14px; display:flex; align-items:center; gap:10px;">
+    <button (click)="prev()" [disabled]="page <= 1">Prev</button>
+    <span>Page {{ page }} / {{ totalPages() }} ({{ total }} results)</span>
+    <button (click)="next()" [disabled]="page >= totalPages()">Next</button>
+  </div>
+</div>
